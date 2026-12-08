@@ -38,8 +38,11 @@ so it is not locked.
 ## Install
 
 ```bash
-pip install git+https://github.com/<owner>/claude-browser-queue
+git clone https://github.com/SrCortez/claude-browser-queue
 ```
+
+No dependencies beyond the Python 3 standard library. Run the commands from the clone
+(`python -m browserq ...`), or `pip install -e .` to get `browserq` on the PATH.
 
 Add the hook to `~/.claude/settings.json` (all projects) or a project's
 `.claude/settings.json`:
