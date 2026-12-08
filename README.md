@@ -1,4 +1,4 @@
-# claude-browser-queue
+# browserq
 
 Several Claude Code sessions, one real Chrome. `browserq` makes the sessions take
 turns, and a hook blocks the ones that skip the line.
