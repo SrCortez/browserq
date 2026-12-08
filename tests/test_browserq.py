@@ -126,3 +126,36 @@ class Profiles(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# --- hook_guard: fail closed -------------------------------------------------
+import subprocess as _sp, shutil as _sh, tempfile as _tf, pathlib as _pl
+
+_ROOT = _pl.Path(__file__).resolve().parent.parent
+
+
+def _guard(stdin, guard_path, env_home):
+    env = dict(os.environ, BROWSERQ_HOME=env_home, BROWSERQ_SESSION=str(os.getpid()))
+    return _sp.run([sys.executable, str(guard_path)], input=stdin, capture_output=True,
+                   text=True, env=env, cwd=_tf.gettempdir())
+
+
+def test_guard_blocks_without_lock(tmp_path):
+    r = _guard('{"tool_name":"mcp__claude-in-chrome__tabs_create_mcp","tool_input":{}}',
+               _ROOT / "hook_guard.py", str(tmp_path))
+    assert r.returncode == 2
+
+
+def test_guard_blocks_bad_json(tmp_path):
+    r = _guard("not json", _ROOT / "hook_guard.py", str(tmp_path))
+    assert r.returncode == 2
+
+
+def test_guard_blocks_when_package_missing(tmp_path):
+    lone = tmp_path / "lone"
+    lone.mkdir()
+    _sh.copy(_ROOT / "hook_guard.py", lone / "hook_guard.py")  # no browserq next to it
+    r = _guard('{"tool_name":"mcp__claude-in-chrome__tabs_create_mcp","tool_input":{}}',
+               lone / "hook_guard.py", str(tmp_path))
+    assert r.returncode == 2
+    assert "could not run" in r.stderr

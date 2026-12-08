@@ -50,12 +50,19 @@ Add the hook to `~/.claude/settings.json` (all projects) or a project's
     "PreToolUse": [
       {
         "matcher": "mcp__claude-in-chrome__.*",
-        "hooks": [{ "type": "command", "command": "python -m browserq.hook" }]
+        "hooks": [{ "type": "command", "command": "python /path/to/claude-browser-queue/hook_guard.py" }]
       }
     ]
   }
 }
 ```
+
+Point the command at `hook_guard.py` by absolute path, not at `python -m browserq.hook`.
+Claude Code blocks a call only when the hook exits with 2; any other failure lets it
+through. `hook_guard.py` turns every failure (module not found, crash, bad input) into
+exit 2, so a broken install blocks the browser instead of silently switching the queue
+off. If `python` itself is missing, nothing can run and the call goes through: check
+that the command works once with `echo {} | python /path/to/hook_guard.py`.
 
 Copy `skill/browser-queue/` to `~/.claude/skills/` so every session knows the routine.
 
