@@ -38,7 +38,7 @@ so it is not locked.
 ## Install
 
 ```bash
-git clone https://github.com/SrCortez/claude-browser-queue
+git clone https://github.com/SrCortez/browserq
 ```
 
 No dependencies beyond the Python 3 standard library. Run the commands from the clone
@@ -53,7 +53,7 @@ Add the hook to `~/.claude/settings.json` (all projects) or a project's
     "PreToolUse": [
       {
         "matcher": "mcp__claude-in-chrome__.*",
-        "hooks": [{ "type": "command", "command": "python /path/to/claude-browser-queue/hook_guard.py" }]
+        "hooks": [{ "type": "command", "command": "python /path/to/browserq/hook_guard.py" }]
       }
     ]
   }
