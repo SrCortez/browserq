@@ -65,7 +65,15 @@ Claude Code blocks a call only when the hook exits with 2; any other failure let
 through. `hook_guard.py` turns every failure (module not found, crash, bad input) into
 exit 2, so a broken install blocks the browser instead of silently switching the queue
 off. If `python` itself is missing, nothing can run and the call goes through: check
-that the command works once with `echo {} | python /path/to/hook_guard.py`.
+that the command works once (it should exit 0 and print nothing):
+
+```text
+echo {} | python /path/to/hook_guard.py                  cmd, bash, zsh
+cmd /c "echo {} | python C:\path\to\hook_guard.py"       Windows PowerShell
+```
+
+Windows PowerShell 5.1 does not pass `{}` through the pipe as JSON, so the direct form
+exits 2 there even when the install is fine.
 
 Copy `skill/browser-queue/` to `~/.claude/skills/` so every session knows the routine.
 
@@ -95,8 +103,12 @@ session; set `BROWSERQ_SESSION=<pid>` to override).
 ## Tests
 
 ```bash
-python -m unittest discover -s tests
+python -m pip install pytest
+python -m pytest tests
 ```
+
+This runs all 20 tests. `python -m unittest discover -s tests` runs only 17: it skips
+the 3 tests of `hook_guard.py`.
 
 ## License
 
