@@ -15,7 +15,7 @@ import datetime
 import sys
 import time
 
-from . import proc, state
+from . import __version__, proc, state
 
 
 def _who():
@@ -103,6 +103,7 @@ def main(argv=None):
             pass
     ap = argparse.ArgumentParser(prog="browserq", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("acquire", help="queue for the browser and wait for your turn")
     p.add_argument("task")

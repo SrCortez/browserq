@@ -159,3 +159,12 @@ def test_guard_blocks_when_package_missing(tmp_path):
                lone / "hook_guard.py", str(tmp_path))
     assert r.returncode == 2
     assert "could not run" in r.stderr
+
+
+def test_version_flag(capsys):
+    import pytest
+    import browserq
+    from browserq import cli
+    with pytest.raises(SystemExit):
+        cli.main(["--version"])
+    assert browserq.__version__ in capsys.readouterr().out
